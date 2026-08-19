@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - warm, confident, calm */
+    --background: 40 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Warm amber as primary - confident, premium */
+    --primary: 32 95% 44%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft cream secondary */
+    --secondary: 40 30% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 40 15% 93%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Subtle sage accent */
+    --accent: 160 30% 94%;
+    --accent-foreground: 160 40% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 32 95% 44%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens for this design */
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 40 25% 96%;
+    
+    /* Intent card colors */
+    --intent-business: 32 95% 44%;
+    --intent-developer: 220 70% 50%;
+    --intent-explore: 160 45% 45%;
+    
+    /* Gradient tokens */
+    --gradient-warm: linear-gradient(135deg, hsl(32 95% 44%) 0%, hsl(45 100% 55%) 100%);
+    --gradient-cool: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(200 80% 55%) 100%);
+    --gradient-nature: linear-gradient(135deg, hsl(160 45% 45%) 0%, hsl(140 50% 55%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(40 20% 98%) 0%, hsl(40 25% 96%) 100%);
+    
+    /* Shadow tokens */
+    --shadow-subtle: 0 1px 3px 0 hsl(220 20% 10% / 0.04), 0 1px 2px -1px hsl(220 20% 10% / 0.04);
+    --shadow-medium: 0 4px 6px -1px hsl(220 20% 10% / 0.06), 0 2px 4px -2px hsl(220 20% 10% / 0.06);
+    --shadow-elevated: 0 10px 15px -3px hsl(220 20% 10% / 0.08), 0 4px 6px -4px hsl(220 20% 10% / 0.08);
+    --shadow-glow-warm: 0 0 40px hsl(32 95% 44% / 0.15);
+    --shadow-glow-cool: 0 0 40px hsl(220 70% 50% / 0.15);
+    
+    /* Animation tokens */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 35 100% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 160 30% 20%;
+    --accent-foreground: 160 40% 85%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 35 100% 50%;
+    
+    --surface-elevated: 220 18% 14%;
+    --surface-sunken: 220 20% 6%;
+    
+    --shadow-subtle: 0 1px 3px 0 hsl(0 0% 0% / 0.2);
+    --shadow-medium: 0 4px 6px -1px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 10px 15px -3px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* Intent cards - the three discovery paths */
+  .intent-card {
+    @apply relative overflow-hidden rounded-2xl p-8 cursor-pointer;
+    @apply transition-all duration-300 ease-out;
+    @apply border border-transparent;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .intent-card:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-elevated);
+  }
+  
+  .intent-card-business {
+    @apply border-l-4;
+    border-left-color: hsl(var(--intent-business));
+  }
+  
+  .intent-card-business:hover {
+    box-shadow: var(--shadow-elevated), var(--shadow-glow-warm);
+  }
+  
+  .intent-card-developer {
+    @apply border-l-4;
+    border-left-color: hsl(var(--intent-developer));
+  }
+  
+  .intent-card-developer:hover {
+    box-shadow: var(--shadow-elevated), var(--shadow-glow-cool);
+  }
+  
+  .intent-card-explore {
+    @apply border-l-4;
+    border-left-color: hsl(var(--intent-explore));
+  }
+
+  /* Story cards for applications */
+  .story-card {
+    @apply relative rounded-xl p-6 bg-card;
+    @apply transition-all duration-300;
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .story-card:hover {
+    box-shadow: var(--shadow-medium);
+    @apply -translate-y-0.5;
+  }
+
+  /* Product map node */
+  .map-node {
+    @apply px-4 py-2 rounded-lg bg-secondary text-secondary-foreground;
+    @apply transition-all duration-200;
+    @apply cursor-pointer select-none;
+  }
+  
+  .map-node:hover {
+    @apply bg-primary text-primary-foreground scale-105;
+  }
+  
+  .map-node-active {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: var(--shadow-glow-warm);
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply relative px-4 py-2 text-muted-foreground font-medium;
+    @apply transition-colors duration-200;
+  }
+  
+  .nav-link:hover {
+    @apply text-foreground;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary;
+    @apply transition-all duration-200;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Section reveal animation */
+  .reveal-section {
+    @apply opacity-0 translate-y-8;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  
+  .reveal-section.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Floating label input */
+  .input-floating {
+    @apply relative;
+  }
+  
+  .input-floating input {
+    @apply w-full px-4 py-4 rounded-xl border border-border bg-card;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary;
+  }
+  
+  .input-floating label {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none;
+    @apply transition-all duration-200;
+  }
+  
+  .input-floating input:focus + label,
+  .input-floating input:not(:placeholder-shown) + label {
+    @apply top-2 text-xs text-primary;
+  }
+
+  /* Pill badge */
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-secondary text-secondary-foreground;
+  }
+  
+  .pill-primary {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-cool {
+    background: var(--gradient-cool);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .surface-elevated {
+    background: hsl(var(--surface-elevated));
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .surface-sunken {
+    background: hsl(var(--surface-sunken));
+  }
+}
